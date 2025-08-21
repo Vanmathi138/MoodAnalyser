@@ -1,27 +1,30 @@
 package com.eg.MoodAnalysis;
 
 public class MoodAnalyser {
-	private String msg;
+	private String message;
 
 	public MoodAnalyser(String msg) {
-		this.msg = msg;
+		this.message = msg;
 	}
 	public MoodAnalyser(){}
 
 	public void setMessage(String message) {
-		this.msg = message;
+		this.message = message;
 	}
 
-	public String analyseMood() {
-
-			if (msg == null || msg.trim().isEmpty()) {
-				return "Happy";
+	public String analyseMood() throws MoodAnalyserException {
+		try {
+			if (message == null || message.trim().isEmpty()) {
+				throw new MoodAnalyserException("Message cannot be null or empty");
 			}
 
-			if (msg.toLowerCase().contains("sad")) {
-				return "Sad";
+			if (message.toLowerCase().contains("sad")) {
+				return "SAD";
 			} else {
-				return "Happy";
+				return "HAPPY";
 			}
+		} catch (NullPointerException e) {
+			throw new MoodAnalyserException("Invalid Mood: Null message");
+		}
 	}
 }
