@@ -18,7 +18,7 @@ public class MoodAnalyser {
 			}
 
 			if (msg.toLowerCase().contains("sad")) {
-				return "SAD";
+				return "Sad";
 			} else {
 				return "HAPPY";
 			}

@@ -2,12 +2,17 @@ package com.eg.MoodAnalysis;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
 class MoodAnalysisApplicationTests {
 
+
 	@Test
-	void contextLoads() {
+	public void sadMood() throws MoodAnalyserException {
+		MoodAnalyser m1 = new MoodAnalyser("I'm in sad mood");
+		String isSad = m1.analyseMood();
+		assertEquals("Sad",isSad);
 	}
 
 }
