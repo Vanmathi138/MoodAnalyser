@@ -16,7 +16,7 @@ class MoodAnalysisApplicationTests {
 	}
 
 	@Test
-	public void happyMoode() throws MoodAnalyserException{
+	public void happyMood() throws MoodAnalyserException{
 		MoodAnalyser m2 = new MoodAnalyser("I'm in happy mood");
 		String happy = m2.analyseMood();
 		assertEquals("Happy",happy);
