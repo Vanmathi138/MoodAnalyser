@@ -20,7 +20,7 @@ public class MoodAnalyser {
 			if (msg.toLowerCase().contains("sad")) {
 				return "Sad";
 			} else {
-				return "HAPPY";
+				return "Happy";
 			}
 		} catch (NullPointerException e) {
 			throw new MoodAnalyserException("Invalid: Null message");
