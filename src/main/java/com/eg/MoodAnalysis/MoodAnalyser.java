@@ -12,11 +12,11 @@ public class MoodAnalyser {
 		this.message = message;
 	}
 
-	public String analyseMood() throws MoodAnalyserException {
+	public String analyseMood() {
 		try {
-			if (message == null || message.trim().isEmpty()) {
-				throw new MoodAnalyserException("Message cannot be null or empty");
-			}
+//			if (message == null || message.trim().isEmpty()) {
+//				throw new MoodAnalyserException("Message cannot be null or empty");
+//			}
 
 			if (message.toLowerCase().contains("sad")) {
 				return "SAD";
@@ -24,7 +24,7 @@ public class MoodAnalyser {
 				return "HAPPY";
 			}
 		} catch (NullPointerException e) {
-			throw new MoodAnalyserException("Invalid Mood: Null message");
+			return "HAPPY";
 		}
 	}
 }
