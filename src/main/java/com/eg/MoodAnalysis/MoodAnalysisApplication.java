@@ -11,27 +11,17 @@ public class MoodAnalysisApplication {
 	public static void main(String[] args)  {
 
 		SpringApplication.run(MoodAnalysisApplication.class, args);
-        SpringApplication.run(MoodAnalysisApplication.class, args);
-        try {
-            MoodAnalyser analyser1 = new MoodAnalyser("I am in Sad Mood");
-            System.out.println(analyser1.analyseMood());
+        String[] testInputs = {"I am in Sad Mood", "I am in Happy Mood", null, ""};
 
-            MoodAnalyser analyser2 = new MoodAnalyser("I am in Happy Mood");
-            System.out.println(analyser2.analyseMood());
-
-            MoodAnalyser analyser3 = new MoodAnalyser(null);
-            System.out.println(analyser3.analyseMood());
-
-        } catch (MoodAnalyserException e) {
-            System.out.println("Error: "+ e.getType() +" - "+ e.getMessage());
+        for (String input : testInputs) {
+            try {
+                MoodAnalyser analyser = new MoodAnalyser(input);
+                System.out.println(analyser.analyseMood());
+            } catch (MoodAnalyserException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
         }
 
-        try {
-            MoodAnalyser analyser2 = new MoodAnalyser("");
-            System.out.println(analyser2.analyseMood());
-        } catch (MoodAnalyserException e) {
-            System.out.println("Exception: " + e.getType() + " - " + e.getMessage());
-        }
     }
 
 }
