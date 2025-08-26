@@ -10,10 +10,10 @@ public class MoodAnalyser {
 	public String analyseMood() throws MoodAnalyserException {
 		try {
 			if (message == null) {
-				throw new MoodAnalyserException(MoodErrorType.NULL_MOOD, "Mood cannot be NULL");
+				throw new MoodAnalyserException(MoodAnalyserException.ExceptionType.NULL_MOOD, "Mood cannot be NULL");
 			}
 			if (message.isEmpty()) {
-				throw new MoodAnalyserException(MoodErrorType.EMPTY_MOOD, "Mood cannot be EMPTY");
+				throw new MoodAnalyserException(MoodAnalyserException.ExceptionType.EMPTY_MOOD, "Mood cannot be EMPTY");
 			}
 			if (message.toLowerCase().contains("sad")) {
 				return "SAD";
@@ -21,7 +21,7 @@ public class MoodAnalyser {
 				return "HAPPY";
 			}
 		} catch (NullPointerException e) {
-			throw new MoodAnalyserException(MoodErrorType.NULL_MOOD, "Mood is NULL");
+			throw new MoodAnalyserException(MoodAnalyserException.ExceptionType.NULL_MOOD, "Mood is NULL");
 		}
 	}
 }

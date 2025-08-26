@@ -1,15 +1,15 @@
 package com.eg.MoodAnalysis;
 
-public class MoodAnalyserException extends Exception{
-	private MoodErrorType type;
+public class MoodAnalyserException extends Exception {
+	enum ExceptionType {
+		NULL_MOOD, EMPTY_MOOD
+	}
 
-	public MoodAnalyserException(MoodErrorType type, String message) {
+	ExceptionType type;
+
+	public MoodAnalyserException(ExceptionType type, String message) {
 		super(message);
 		this.type = type;
 	}
-
-	public MoodErrorType getType() {
-		return type;
-	}
-
 }
+

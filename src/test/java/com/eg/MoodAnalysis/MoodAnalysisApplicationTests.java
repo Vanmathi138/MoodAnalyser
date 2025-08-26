@@ -3,6 +3,7 @@ package com.eg.MoodAnalysis;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 @SpringBootTest
 class MoodAnalysisApplicationTests {
@@ -21,10 +22,16 @@ class MoodAnalysisApplicationTests {
 		assertEquals("HAPPY",happy);
 	}
 
+
 	@Test
-	public void nullMood() throws MoodAnalyserException {
-		MoodAnalyser m1 = new MoodAnalyser("");
-		String nullMood = m1.analyseMood();
-		assertEquals("HAPPY",nullMood);
+	public void givenEmptyMood_ShouldThrow_MoodAnalysisException() {
+		try {
+			MoodAnalyser analyser = new MoodAnalyser("");
+			analyser.analyseMood();
+			fail("Expected MoodAnalyserException");
+		} catch (MoodAnalyserException e) {
+			assertEquals(MoodAnalyserException.ExceptionType.EMPTY_MOOD, e.type);
+		}
 	}
+
 }
