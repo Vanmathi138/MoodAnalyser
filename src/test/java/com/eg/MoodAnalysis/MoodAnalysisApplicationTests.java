@@ -22,7 +22,7 @@ class MoodAnalysisApplicationTests {
 	}
 
 	@Test
-	public void nullMood(){
+	public void nullMood() throws MoodAnalyserException {
 		MoodAnalyser m1 = new MoodAnalyser("");
 		String nullMood = m1.analyseMood();
 		assertEquals("HAPPY",nullMood);

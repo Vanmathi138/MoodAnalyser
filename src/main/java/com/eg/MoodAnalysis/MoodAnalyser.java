@@ -3,28 +3,25 @@ package com.eg.MoodAnalysis;
 public class MoodAnalyser {
 	private String message;
 
-	public MoodAnalyser(String msg) {
-		this.message = msg;
-	}
-	public MoodAnalyser(){}
-
-	public void setMessage(String message) {
+	public MoodAnalyser(String message) {
 		this.message = message;
 	}
 
-	public String analyseMood() {
+	public String analyseMood() throws MoodAnalyserException {
 		try {
-//			if (message == null || message.trim().isEmpty()) {
-//				throw new MoodAnalyserException("Message cannot be null or empty");
-//			}
-
+			if (message == null) {
+				throw new MoodAnalyserException(MoodErrorType.NULL_MOOD, "Mood cannot be NULL");
+			}
+			if (message.isEmpty()) {
+				throw new MoodAnalyserException(MoodErrorType.EMPTY_MOOD, "Mood cannot be EMPTY");
+			}
 			if (message.toLowerCase().contains("sad")) {
 				return "SAD";
 			} else {
 				return "HAPPY";
 			}
 		} catch (NullPointerException e) {
-			return "HAPPY";
+			throw new MoodAnalyserException(MoodErrorType.NULL_MOOD, "Mood is NULL");
 		}
 	}
 }
